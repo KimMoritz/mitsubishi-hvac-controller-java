@@ -54,14 +54,22 @@ SESSION_COOKIE_SECURE=false HVAC_HSTS_ENABLED=false HVAC_IR_MODE=mock \
   java -jar target/mitsubishi-hvac-controller-2.0.0.jar
 ```
 
+## Hardware, Wiring & Raspberry Pi Setup
+
+For a beginner-friendly **parts list**, **step-by-step wiring diagram**, **transistor pinout guide**, and complete **Raspberry Pi configuration** (Java 25, `pigpio`, `systemd` service, Caddy HTTPS, and troubleshooting), see **[docs/HARDWARE_AND_SETUP.md](docs/HARDWARE_AND_SETUP.md)**.
+
+> **Note:** `pigpio` supports Raspberry Pi Zero W, Zero 2 W, 1, 2, 3, and 4 — it does **not** support Raspberry Pi 5.
+
 ## Deploying on Raspberry Pi (Internet-Facing)
 
-1. Install **Java 25** and `pigpio` on the Raspberry Pi.
+See [docs/HARDWARE_AND_SETUP.md](docs/HARDWARE_AND_SETUP.md) for the full walkthrough. In short:
+
+1. Install **Java 25** and `libpigpio.so` (and disable `pigpiod` so it doesn't conflict with direct FFM access).
 2. Run behind a TLS reverse proxy such as **Caddy** (automatic Let's Encrypt HTTPS):
    ```caddy
    hvac.example.com {
        reverse_proxy 127.0.0.1:8080
    }
    ```
-3. Run with `--enable-native-access=ALL-UNNAMED` and `HVAC_IR_MODE=pigpio` (via `systemd` unit, environment file mode `0600` for secrets).
+3. Run with `--enable-native-access=ALL-UNNAMED` and `HVAC_IR_MODE=pigpio` via `systemd`, keeping secrets in `/etc/hvac-controller.env` (`chmod 600`).
 4. Expose only port `443` (and `80` for ACME redirect) to the internet — never expose port `8080` directly.
