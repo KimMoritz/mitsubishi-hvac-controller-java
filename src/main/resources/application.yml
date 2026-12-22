@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: mitsubishi-hvac-controller
+  datasource:
+    url: jdbc:sqlite:${DB_PATH:./data/hvac-controller.db}?journal_mode=WAL&busy_timeout=5000&foreign_keys=on
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      # SQLite allows a single writer at a time; keep pool small and reliable
+      maximum-pool-size: 1
+      pool-name: hvac-sqlite-pool
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+  thymeleaf:
+    cache: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  forward-headers-strategy: native
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+  servlet:
+    session:
+      timeout: 20m
+      tracking-modes: cookie
+      cookie:
+        name: HVAC_SESSION
+        http-only: true
+        same-site: strict
+        secure: ${SESSION_COOKIE_SECURE:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+hvac:
+  ir:
+    mode: ${HVAC_IR_MODE:mock} # 'pigpio' on Raspberry Pi, 'mock' for dev/testing
+    gpio-pin: ${HVAC_GPIO_PIN:22}
+  security:
+    max-failed-attempts: ${HVAC_MAX_FAILED_ATTEMPTS:5}
+    lockout-minutes: ${HVAC_LOCKOUT_MINUTES:15}
+    ip-rate-limit-per-minute: ${HVAC_IP_RATE_LIMIT:20}
+    hsts-enabled: ${HVAC_HSTS_ENABLED:true}
+    admin-username: ${APP_ADMIN_USERNAME:admin}
+    admin-email: ${APP_ADMIN_EMAIL:}
+    admin-password: ${APP_ADMIN_PASSWORD:}
+
+logging:
+  level:
+    root: INFO
+    se.kimmoritz.hvac: INFO

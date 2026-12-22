@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${title})}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<main>
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <div class="status-row">
+            <div>
+                <h1>HVAC Controller</h1>
+                <span class="badge" th:classappend="${powerOn} ? 'badge-on' : 'badge-off'"
+                      th:text="${powerOn} ? 'Power: ON' : 'Power: OFF'">Power: OFF</span>
+            </div>
+            <form th:action="@{/power}" method="post">
+                <button class="btn"
+                        th:classappend="${powerOn} ? 'btn-danger' : 'btn-success'"
+                        type="submit"
+                        th:text="${powerOn} ? 'Turn off' : 'Turn on'">Turn on</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Settings</h2>
+        <form th:action="@{/settings}" th:object="${settingsForm}" method="post">
+            <div class="grid-2">
+                <div class="field">
+                    <label for="temp">Temperature (°C)</label>
+                    <select id="temp" th:field="*{temp}">
+                        <option th:each="t : ${temps}" th:value="${t}" th:text="${t + ' °C'}">21 °C</option>
+                    </select>
+                    <div class="error-text" th:if="${#fields.hasErrors('temp')}" th:errors="*{temp}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="climateMode">Climate mode</label>
+                    <select id="climateMode" th:field="*{climateMode}">
+                        <option th:each="mode : ${climateModes}" th:value="${mode}" th:text="${mode}">Hot</option>
+                    </select>
+                    <div class="error-text" th:if="${#fields.hasErrors('climateMode')}" th:errors="*{climateMode}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="fanMode">Fan mode</label>
+                    <select id="fanMode" th:field="*{fanMode}">
+                        <option th:each="mode : ${fanModes}" th:value="${mode}" th:text="${mode}">Speed2</option>
+                    </select>
+                    <div class="error-text" th:if="${#fields.hasErrors('fanMode')}" th:errors="*{fanMode}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="vanneHorizontalMode">Horizontal vane mode</label>
+                    <select id="vanneHorizontalMode" th:field="*{vanneHorizontalMode}">
+                        <option th:each="mode : ${vanneHorizontalModes}" th:value="${mode}" th:text="${mode}">Middle</option>
+                    </select>
+                    <div class="error-text" th:if="${#fields.hasErrors('vanneHorizontalMode')}" th:errors="*{vanneHorizontalMode}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="vanneVerticalMode">Vertical vane mode</label>
+                    <select id="vanneVerticalMode" th:field="*{vanneVerticalMode}">
+                        <option th:each="mode : ${vanneVerticalModes}" th:value="${mode}" th:text="${mode}">Middle</option>
+                    </select>
+                    <div class="error-text" th:if="${#fields.hasErrors('vanneVerticalMode')}" th:errors="*{vanneVerticalMode}"></div>
+                </div>
+            </div>
+
+            <button class="btn" type="submit">Send</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

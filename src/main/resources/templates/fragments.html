@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <title th:text="${title != null ? 'HVAC Controller - ' + title : 'HVAC Controller'}">HVAC Controller</title>
+</head>
+<body>
+<header th:fragment="navbar" class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+        <a class="brand" th:href="@{/}">HVAC Controller</a>
+        <div class="nav-links">
+            <a th:href="@{/home}">Home</a>
+            <th:block sec:authorize="isAuthenticated()">
+                <a th:href="@{/settings}">Settings</a>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/register}">Register user</a>
+                <a th:href="@{/reset-password}">Reset password</a>
+                <form class="nav-logout" th:action="@{/logout}" method="post">
+                    <button type="submit">Logout</button>
+                </form>
+            </th:block>
+            <a sec:authorize="isAnonymous()" th:href="@{/login}">Login</a>
+        </div>
+    </nav>
+</header>
+</body>
+</html>

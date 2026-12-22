@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head(${title})}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<main>
+    <div class="card">
+        <h1>Mitsubishi HVAC Controller</h1>
+        <p class="muted" sec:authorize="isAnonymous()">
+            Sign in to control your Mitsubishi heat pump.
+        </p>
+        <p sec:authorize="isAnonymous()">
+            <a class="btn" th:href="@{/login}">Log in</a>
+        </p>
+        <p sec:authorize="isAuthenticated()">
+            <a class="btn" th:href="@{/settings}">Open HVAC Settings</a>
+        </p>
+    </div>
+</main>
+</body>
+</html>
